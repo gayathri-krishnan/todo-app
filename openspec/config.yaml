@@ -1,0 +1,27 @@
+schema: spec-driven
+  
+  # Project Context
+  
+  ## Purpose
+  - Build a todo app
+  - the app needs to have UI to manage TODOs
+  
+  ## Stack
+  - Java 21
+  - Spring Boot
+  - Maven
+  - REST API
+  - JUnit 5
+  - In-memory storage for first version
+  
+  ## Conventions
+  - Use package `com.example.todo`
+  - Use constructor injection
+  - Keep controllers thin
+  - Put business logic in services
+  - Use DTOs for API requests/responses
+  - Use Jakarta Bean Validation for request validation
+  - Use JUnit 5 and Spring Boot Test
+  - Do not add a database until a separate persistence change is approved
+  - The code must tbe performant and maintainable
+  - code needs front end to create and manage todos
