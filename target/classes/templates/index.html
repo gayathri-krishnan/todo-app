@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #f5f5f5;
+            padding: 2rem;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #333;
+        }
+        .add-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .add-form input[type="text"] {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        .add-form button {
+            padding: 0.75rem 1.5rem;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .add-form button:hover {
+            background: #45a049;
+        }
+        .error {
+            width: 100%;
+            color: #d32f2f;
+            font-size: 0.875rem;
+        }
+        .todo-list {
+            list-style: none;
+        }
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: white;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .todo-item.completed .todo-title {
+            text-decoration: line-through;
+            color: #999;
+        }
+        .todo-title {
+            flex: 1;
+            font-size: 1rem;
+        }
+        .btn-toggle {
+            padding: 0.4rem 0.75rem;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        .btn-toggle:hover {
+            background: #1976D2;
+        }
+        .btn-delete {
+            padding: 0.4rem 0.75rem;
+            background: #f44336;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+        }
+        .btn-delete:hover {
+            background: #d32f2f;
+        }
+        .empty-state {
+            text-align: center;
+            color: #999;
+            padding: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Todo App</h1>
+
+        <form th:action="@{/todos}" th:object="${newTodo}" method="post" class="add-form">
+            <input type="text" th:field="*{title}" placeholder="What needs to be done?" />
+            <button type="submit">Add</button>
+            <div th:if="${#fields.hasErrors('title')}" class="error">
+                <p th:each="err : ${#fields.errors('title')}" th:text="${err}"></p>
+            </div>
+        </form>
+
+        <ul class="todo-list" th:if="${!todos.isEmpty()}">
+            <li th:each="todo : ${todos}" class="todo-item" th:classappend="${todo.completed} ? 'completed'">
+                <span class="todo-title" th:text="${todo.title}"></span>
+                <form th:action="@{/todos/{id}/toggle(id=${todo.id})}" method="post" style="display:inline">
+                    <button type="submit" class="btn-toggle"
+                            th:text="${todo.completed} ? 'Undo' : 'Done'">Toggle</button>
+                </form>
+                <form th:action="@{/todos/{id}/delete(id=${todo.id})}" method="post" style="display:inline">
+                    <button type="submit" class="btn-delete">Delete</button>
+                </form>
+            </li>
+        </ul>
+
+        <p th:if="${todos.isEmpty()}" class="empty-state">No todos yet. Add one above!</p>
+    </div>
+</body>
+</html>
